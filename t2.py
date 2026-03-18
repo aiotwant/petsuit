@@ -1209,7 +1209,7 @@ class CustomHandler(http.server.SimpleHTTPRequestHandler):
 
             # 读取收款码图片
             try:
-                with open('收款.jpg', 'rb') as f:
+                with open('payqrcode.jpg', 'rb') as f:
                     self.wfile.write(f.read())
             except FileNotFoundError:
                 # 如果找不到收款码图片，返回一个提示图片或默认图片
@@ -1309,8 +1309,8 @@ if __name__ == '__main__':
     local_ip = get_local_ip()
 
     # 检查收款码图片是否存在
-    if not os.path.exists('收款.jpg'):
-        print("\n⚠️  警告：未找到收款码图片（收款.jpg）")
+    if not os.path.exists('payqrcode.jpg'):
+        print("\n⚠️  警告：未找到收款码图片（payqrcode.jpg）")
         print("请确保收款码图片在当前目录下\n")
 
     print("=" * 60)
@@ -1320,7 +1320,7 @@ if __name__ == '__main__':
     print(f"💻 本机访问: http://127.0.0.1:{PORT}")
     print(f"\n📁 上传目录: {UPLOAD_DIR}")
     print(f"📁 输出目录: {OUTPUT_DIR}")
-    print(f"\n💰 收款码: 收款.jpg")
+    print(f"\n💰 收款码: payqrcode.jpg")
     print(f"\n✨ 特色功能：")
     print("   • 智能AI设计，5款独特服装")
     print("   • 毛玻璃质感界面")
